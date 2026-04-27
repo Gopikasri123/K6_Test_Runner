@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<title>k6 Login Performance Report</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f1f5f9;color:#1e293b}
+.hdr{background:#1e293b;color:#fff;padding:22px 32px;display:flex;align-items:center;justify-content:space-between}
+.hdr h1{font-size:1.4rem;font-weight:700}.hdr .sub{font-size:.82rem;color:#94a3b8;margin-top:4px}
+.badge{padding:6px 20px;border-radius:20px;font-weight:700;color:#fff;background:#dc2626;font-size:.95rem}
+.wrap{max-width:1080px;margin:28px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.card{background:#fff;border-radius:8px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card .lbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;margin-bottom:5px}
+.card .val{font-size:1.5rem;font-weight:700;color:#0f172a}.card .unit{font-size:.75rem;color:#94a3b8}
+.sec{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:22px;overflow:hidden}
+.sec-ttl{background:#f8fafc;border-bottom:1px solid #e2e8f0;padding:12px 22px;font-size:.9rem;font-weight:700;color:#334155}
+table{width:100%;border-collapse:collapse}
+th{background:#f8fafc;color:#64748b;font-size:.73rem;text-transform:uppercase;letter-spacing:.04em;padding:9px 15px;text-align:left;border-bottom:1px solid #e2e8f0}
+td{padding:10px 15px;font-size:.85rem;border-bottom:1px solid #f1f5f9;color:#334155}
+tr:last-child td{border-bottom:none}tr:hover td{background:#fafafa}
+.pass{color:#16a34a;font-weight:600}.fail{color:#dc2626;font-weight:600}.warn{color:#d97706;font-weight:600}
+code{background:#f1f5f9;padding:2px 5px;border-radius:3px;font-size:.8rem;font-family:monospace}
+.foot{text-align:center;color:#94a3b8;font-size:.78rem;padding:20px 0}
+</style></head><body>
+<div class="hdr">
+  <div><h1>k6 Login Performance Report</h1>
+  <div class="sub">Target: https://demowebshop.tricentis.com &nbsp;|&nbsp; 2026-04-22 15:39:52</div></div>
+  <div class="badge">FAILED</div>
+</div>
+<div class="wrap">
+
+<div class="grid">
+  <div class="card"><div class="lbl">Total Requests</div><div class="val">11</div></div>
+  <div class="card"><div class="lbl">Req Rate</div><div class="val">0.69</div><div class="unit">req/s</div></div>
+  <div class="card"><div class="lbl">Avg Duration</div><div class="val">571</div><div class="unit">ms</div></div>
+  <div class="card"><div class="lbl">p95 Duration</div><div class="val">855</div><div class="unit">ms</div></div>
+  <div class="card"><div class="lbl">Login Success</div><div class="val">100.00%</div></div>
+  <div class="card"><div class="lbl">Checks Passed</div><div class="val">95.2%</div><div class="unit">20 / 21</div></div>
+  <div class="card"><div class="lbl">Peak VUs</div><div class="val">1</div></div>
+  <div class="card"><div class="lbl">Iterations</div><div class="val">1</div></div>
+</div>
+
+<div class="sec"><div class="sec-ttl">Threshold Results</div>
+<table><thead><tr><th>Metric</th><th>Condition</th><th>Status</th></tr></thead>
+<tbody><tr><td>btn_login_click_success</td><td><code>rate>0.90</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>login_duration_ms</td><td><code>p(95)<4000</code></td>
+     <td class="fail">✗ FAIL</td></tr><tr><td>btn_register_click_success</td><td><code>rate>0.90</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>btn_logout_click_ms</td><td><code>p(95)<2000</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>group_duration{group:::3. Submit Login}</td><td><code>p(95)<3000</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>btn_login_click_ms</td><td><code>p(95)<3000</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>btn_logout_click_success</td><td><code>rate>0.95</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>btn_register_click_ms</td><td><code>p(95)<5000</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>http_req_failed</td><td><code>rate<0.05</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>login_success_rate</td><td><code>rate>0.90</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>http_req_duration</td><td><code>p(99)<8000</code></td>
+     <td class="pass">✓ PASS</td></tr><tr><td>http_req_duration</td><td><code>p(95)<4000</code></td>
+     <td class="pass">✓ PASS</td></tr></tbody></table></div>
+
+<div class="sec"><div class="sec-ttl">HTTP Request Metrics</div>
+<table><thead><tr><th>Metric</th><th>Min</th><th>Avg</th><th>Median</th><th>p90</th><th>p95</th><th>p99</th><th>Max</th></tr></thead>
+<tbody>
+<tr><td>http_req_duration</td>
+  <td>299.0 ms</td><td>570.6 ms</td>
+  <td>593.6 ms</td><td>817.8 ms</td>
+  <td>854.8 ms</td><td>—</td>
+  <td>891.9 ms</td></tr>
+<tr><td>http_req_waiting (TTFB)</td>
+  <td>298.4 ms</td><td>533.3 ms</td>
+  <td>500.4 ms</td><td>772.7 ms</td>
+  <td>831.4 ms</td><td>—</td>
+  <td>890.0 ms</td></tr>
+<tr><td>http_req_connecting</td>
+  <td>0.0 ms</td><td>41.7 ms</td>
+  <td>0.0 ms</td><td>190.1 ms</td>
+  <td>229.3 ms</td><td>—</td>
+  <td>268.6 ms</td></tr>
+</tbody></table></div>
+
+<div class="sec"><div class="sec-ttl">Request Rate &amp; Data Transfer</div>
+<table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>
+<tr><td>Total HTTP Requests</td><td>11</td></tr>
+<tr><td>Request Rate</td><td>0.69 req/s</td></tr>
+<tr><td>HTTP Error Rate</td><td class="pass">0.00%</td></tr>
+<tr><td>Iterations</td><td>1</td></tr>
+<tr><td>Iteration Duration (avg)</td><td>11873.6 ms</td></tr>
+<tr><td>Data Sent</td><td>11.4 KB</td></tr>
+<tr><td>Data Received</td><td>235.6 KB</td></tr>
+</tbody></table></div>
+
+<div class="sec"><div class="sec-ttl">Login Business Metrics</div>
+<table><thead><tr><th>Metric</th><th>Value</th><th>p95</th><th>Max</th></tr></thead><tbody>
+<tr><td>Login Success Rate</td>
+  <td class="pass">100.00%</td><td>—</td><td>—</td></tr>
+<tr><td>Login Duration (end-to-end)</td>
+  <td>6800.0 ms</td>
+  <td>6800.0 ms</td>
+  <td>6800.0 ms</td></tr>
+<tr><td>Login Errors</td>
+  <td class="pass">0</td><td>—</td><td>—</td></tr>
+<tr><td>Registration Errors</td>
+  <td class="pass">0</td><td>—</td><td>—</td></tr>
+<tr><td>Logout Errors</td>
+  <td class="pass">0</td><td>—</td><td>—</td></tr>
+<tr><td>Checks Passed / Total</td>
+  <td class="pass">20 / 21 (95.2%)</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+
+<div class="sec"><div class="sec-ttl">Button Click Metrics</div>
+<table><thead><tr><th>Button</th><th>Avg</th><th>p95</th><th>Max</th><th>Success Rate</th><th>Errors</th></tr></thead><tbody>
+<tr>
+  <td>Register Button</td>
+  <td>596.7 ms</td>
+  <td>596.7 ms</td>
+  <td>596.7 ms</td>
+  <td class="pass">100.00%</td>
+  <td class="pass">0</td>
+</tr>
+<tr>
+  <td>Login Button</td>
+  <td>461.4 ms</td>
+  <td>461.4 ms</td>
+  <td>461.4 ms</td>
+  <td class="pass">100.00%</td>
+  <td class="pass">0</td>
+</tr>
+<tr>
+  <td>Logout Link</td>
+  <td>593.6 ms</td>
+  <td>593.6 ms</td>
+  <td>593.6 ms</td>
+  <td class="pass">100.00%</td>
+  <td class="pass">0</td>
+</tr>
+</tbody></table></div>
+
+</div>
+<div class="foot">Generated by k6 &nbsp;|&nbsp; demowebshop.tricentis.com login flow &nbsp;|&nbsp; 2026-04-22 15:39:52</div>
+</body></html>
